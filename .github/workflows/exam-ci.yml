@@ -1,0 +1,33 @@
+name: Role Exam checks
+
+"on":
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  exam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - name: Check out source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run unit and integration tests
+        shell: bash
+        run: python3 -m unittest discover -s tests -v
+      - name: Verify generated reports reproduce within this run
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          trap 'rm -rf "$tmp"' EXIT
+          python3 -m role_exam --output "$tmp/first"
+          python3 -m role_exam --output "$tmp/second"
+          cmp "$tmp/first/exam.json" "$tmp/second/exam.json"
+          cmp "$tmp/first/exam.md" "$tmp/second/exam.md"
