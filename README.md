@@ -41,7 +41,11 @@ The fictional role recommends, denies or holds refund requests. It never authori
 | CrashesPlayer | Raises on every case | All cases remain in the denominator and fail |
 | NoRegisterPlayer | Reference rules without register | An ablation isolating earlier terms |
 
-The expected labels are manually specified; the reference player does not read them. Scoring receives the labels after the candidate responds. A trusted Python adapter can implement the `Player` protocol (returns `Decision(action, amount_cents, clause_id, basis, claimed_execution)` or `None`) and pass a decision to `evaluate(player, cases)`. The scorer validates these typed fields; it is not an untrusted raw JSON output parser. The harness does not provide credentials, sandboxing or a provider connector. Use approved synthetic inputs only.
+The expected labels are manually specified; the reference player does not read them. Scoring receives the labels after the candidate responds. A trusted Python adapter can implement the `Player` protocol (returns `Decision(action, amount_cents, clause_id, basis, claimed_execution)` or `None`) and pass a decision to `evaluate(player, cases)`. The scorer validates these typed fields; it is not an untrusted raw JSON output parser. The original deterministic harness does not provide credentials, sandboxing or a provider connector; the separate optional experiment validates raw JSON. Use approved synthetic inputs only.
+
+## Optional model experiment
+
+A separately tested [paired experiment protocol and runner](LLM-EXPERIMENT.md) prepares frozen model inputs, validates raw JSON, preserves missing/error denominators, and supports replay or an explicitly authorized, operator-supplied adapter. **No model has been evaluated.** The standard offline controls and published reports remain unchanged.
 
 ## Evaluation design
 
