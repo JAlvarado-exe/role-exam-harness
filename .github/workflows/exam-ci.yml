@@ -21,6 +21,9 @@ jobs:
       - name: Run unit and integration tests
         shell: bash
         run: python3 -m unittest discover -s tests -v
+      - name: Test optional model experiment offline
+        shell: bash
+        run: python3 -m unittest discover -s tests_llm -v
       - name: Verify generated reports reproduce within this run
         shell: bash
         run: |
