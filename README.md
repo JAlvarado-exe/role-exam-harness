@@ -78,4 +78,4 @@ All data is invented. The controls are not LLMs, and the reference player and an
 
 ## License
 
-No additional reuse license is specified. This repository is publicly viewable as a portfolio demonstration; do not assume a permissive open-source license.
+Publicly viewable for demonstration and private, non-production testing only. All other rights are reserved. See the [demonstration and evaluation permission](LICENSE.md); this is not an open-source license.
